@@ -7,10 +7,10 @@
 из VPN — запрос выполняется там, куда напрямую не дотянуться. Всё видно в
 realtime-дашборде.
 
-```
+```text
 клиент ── HTTP ──▶ outpost server ◀── ws ── агент eu-1 ──▶ внутренний API
                    (дашборд, логи,  ◀── ws ── агент us-2 ──▶ сеть партнёра
-                    record/replay)  ◀── ws ── агент dc-3 ──▶ on-prem сервис
+                    трафик)         ◀── ws ── агент dc-3 ──▶ on-prem сервис
 ```
 
 Агенты подключаются к серверу сами — входящие порты и проброс не нужны.
@@ -42,7 +42,7 @@ chmod +x outpost-linux-amd64 && mv outpost-linux-amd64 outpost
 ./outpost server
 
 # Агент (на другой машине; ID по умолчанию — hostname)
-./outpost agent --server ws://server-host:8333/ws
+./outpost agent --server-url ws://server-host:8333/ws
 ```
 
 Откройте `http://localhost:8333`, войдите, добавьте прокси-маршрут —
@@ -56,7 +56,7 @@ chmod +x outpost-linux-amd64 && mv outpost-linux-amd64 outpost
 | Переменная | Дефолт | Что задаёт |
 |---|---|---|
 | `SERVER_PORT` | `:8333` | Адрес сервера |
-| `DB_PATH` | `./data/proxy.db` | Файл SQLite |
+| `SERVER_DB_PATH` | `./data/proxy.db` | Файл SQLite |
 | `ADMIN_USER` / `ADMIN_PASS` | `admin` / автогенерация | Доступ к панели |
 | `AGENT_SERVER_URL` | — | WebSocket-адрес сервера для агента |
 | `AGENT_ID` | hostname | Идентификатор агента |
@@ -65,7 +65,7 @@ chmod +x outpost-linux-amd64 && mv outpost-linux-amd64 outpost
 
 ## Обновления
 
-Сервер сам проверяет этот репозиторий на новые релизы (`UPDATES_REPO`) и
+Сервер сам проверяет этот репозиторий на новые релизы (`SERVER_UPDATES_REPO`) и
 показывает баннер в панели; агенты обновляются кнопкой из дашборда или
 автоматически (`AGENT_AUTO_UPDATE=1`). Бинарники агентам раздаёт сервер —
 агентам доступ к GitHub не нужен.
